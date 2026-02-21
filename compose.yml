@@ -1,0 +1,44 @@
+services:
+
+  swim_fastapi:
+    build: .
+    image: swim_fastapi
+    container_name: swim_fastapi
+    restart: always
+    links:
+      - "postgres_swim:dbps"
+    networks:
+      - dbnet
+    volumes:
+      - ./app:/app/app
+    ports:
+      - "8000:8000"
+    environment:
+      - TZ=Europe/Minsk
+    depends_on:
+      - postgres_swim
+
+
+  postgres_swim:
+    image: postgres:17-alpine
+    container_name: psgr_swim
+    volumes:
+      - postgres-data_swim:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - TZ=Europe/Minsk
+    networks:
+      - dbnet
+
+
+networks:
+  dbnet:
+    driver: bridge
+
+
+volumes:
+  postgres-data_swim:
