@@ -20,8 +20,8 @@ class Swimmer(Base):
     trains: Mapped[list["Train"]] = relationship("Train",
                                                      secondary="swimmers_train",
                                                      back_populates="swimmers")
+    is_active: Mapped[bool] = mapped_column(default=True, server_default=text('True'), nullable=False)
     is_admin: Mapped[bool] = mapped_column(default=False, server_default=text('false'), nullable=False)
-
 
 
 class Train(Base):
@@ -36,8 +36,6 @@ class Train(Base):
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(server_default=func.now(),
                                                  onupdate=datetime.now)
-
-
 
 class SwimmerTrain(Base):
     __tablename__ = "swimmers_train"

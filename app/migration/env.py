@@ -1,11 +1,7 @@
 import sys
 from os.path import dirname, abspath
 
-from app.database import Base, database_url
-from app.swimmer.models import Swimmer, SwimmerTrain, Train
-
 sys.path.insert(0, dirname(dirname(abspath(__file__))))
-
 
 import asyncio
 from logging.config import fileConfig
@@ -15,14 +11,16 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
+from app.database import Base, database_url
+from app.models import Swimmer, Train, SwimmerTrain
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
+config.set_main_option("sqlalchemy.url", database_url)
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
-config.set_main_option("sqlalchemy.url", database_url)
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
